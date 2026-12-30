@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake | Rashmi</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <p>Score <strong id="score">0</strong></p>
+      <p>Best <strong id="best">0</strong></p>
+      <button id="pause" type="button" disabled>Pause</button>
+    </header>
+
+    <main id="stage">
+      <div id="board">
+        <canvas id="canvas" role="img" aria-label="Snake game board"></canvas>
+        <div id="overlay">
+          <h1 id="title">Snake</h1>
+          <p id="message"></p>
+          <button id="play" type="button">Play</button>
+        </div>
+      </div>
+    </main>
+
+    <p id="status" role="status"></p>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -6,11 +6,17 @@ import WindowWrapper from "./WindowWrapper";
 
 const GamesWindow: React.FC<WindowProps> = ({ onClose }) => {
   const [game, setGame] = useState<GameType | null>(null);
+  // Games in public/games fit any size. Others need room, or zooming out.
+  const isOwnGame = game?.url.startsWith("/");
 
   return (
     <WindowWrapper title={game ? game.title : "Games"} onClose={onClose}>
       {game ? (
-        <div className="flex flex-col h-[min(34rem,calc(100dvh-14rem))] compact:h-full compact:min-h-[34rem]">
+        <div
+          className={`flex flex-col h-[min(34rem,calc(100dvh-14rem))] compact:h-full ${
+            isOwnGame ? "" : "compact:min-h-[34rem]"
+          }`}
+        >
           <div className="flex items-center justify-between mb-3 text-sm">
             <button
               onClick={() => setGame(null)}
@@ -27,13 +33,18 @@ const GamesWindow: React.FC<WindowProps> = ({ onClose }) => {
               Open full screen ↗
             </a>
           </div>
-          {/* On desktop, zoom out a little so a whole game fits in the window. */}
           <div className="flex-1 min-h-0 overflow-hidden rounded-lg bg-black/40">
             <iframe
               src={game.url}
               title={game.title}
               sandbox="allow-scripts allow-same-origin"
-              className="w-[125%] h-[125%] scale-80 origin-top-left compact:w-full compact:h-full compact:scale-100"
+              // So the keyboard controls the game straight away.
+              onLoad={(e) => e.currentTarget.focus()}
+              className={
+                isOwnGame
+                  ? "w-full h-full"
+                  : "w-[125%] h-[125%] scale-80 origin-top-left compact:w-full compact:h-full compact:scale-100"
+              }
             />
           </div>
         </div>

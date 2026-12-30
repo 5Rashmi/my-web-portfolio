@@ -1,6 +1,13 @@
 import type { GameType } from "../types/gameType";
 
+// To add a game, either link to one that is already online, or put it in
+// public/games/<name>/ and make its page fit any screen size.
 export const gamesData: GameType[] = [
+  {
+    title: "Snake",
+    Icon: "/games/snake/icon.svg",
+    url: "/games/snake/index.html",
+  },
   {
     title: "Tic-Tac-Toe",
     Icon: "/icons/project-logos/tic-tac-toe.png",
