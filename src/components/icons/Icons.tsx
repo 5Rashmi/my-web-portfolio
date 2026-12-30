@@ -12,8 +12,7 @@ const Icons: React.FC<IconProps> = ({ onIconClick }) => {
 
   return (
     <div
-      className="grid grid-rows-6 grid-flow-col auto-cols-max"
-      style={{ columnGap: "1.5em", rowGap: "1.6em" }}
+      className="grid grid-rows-6 grid-flow-col auto-cols-max gap-x-[1.5em] gap-y-[1.6em]"
     >
       {entries.map(([name, path], index) => (
         <Draggable

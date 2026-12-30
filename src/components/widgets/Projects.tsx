@@ -10,7 +10,7 @@ const Projects = () => {
 
   return (
     <>
-      <Widget left="left-[48%]" top="top-[36%]">
+      <Widget left="left-[50%] w-[24rem] min-[1400px]:left-[48%] min-[1400px]:w-auto" top="top-[36%]">
         <div className="flex flex-col">
           <div className="text-center relative mb-2">
             <div className="flex flex-col text-white w-fit text-xs uppercase tracking-wider font-bold mx-auto">

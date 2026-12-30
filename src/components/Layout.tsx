@@ -7,7 +7,7 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children, bg }) => {
   return (
-    <div className="relative h-screen w-screen overflow-hidden z-0">
+    <div className="relative h-dvh w-full overflow-hidden z-0">
       <BackgroundImage bg={bg} />
       <div className="relative z-10">{children}</div>
     </div>

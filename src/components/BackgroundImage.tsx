@@ -11,7 +11,7 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({ bg }) => {
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
-      className="absolute top-0 left-0 w-full h-screen -z-10 transition-all duration-500"
+      className="absolute top-0 left-0 w-full h-full -z-10 transition-all duration-500"
     ></div>
   );
 };
