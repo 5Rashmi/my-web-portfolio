@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Match | Rashmi</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <p>Moves <strong id="moves">0</strong></p>
+      <p>Best <strong id="best">–</strong></p>
+      <select id="level" aria-label="Level">
+        <option value="6">Easy</option>
+        <option value="8" selected>Medium</option>
+        <option value="10">Hard</option>
+      </select>
+      <button id="restart" type="button" aria-label="Restart" title="Restart">↻</button>
+    </header>
+
+    <main id="stage">
+      <div id="board"></div>
+    </main>
+
+    <div id="overlay" hidden>
+      <h1>You matched them all!</h1>
+      <p id="result"></p>
+      <button id="again" type="button">Play again</button>
+    </div>
+
+    <p id="status" role="status"></p>
+    <script src="logos.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

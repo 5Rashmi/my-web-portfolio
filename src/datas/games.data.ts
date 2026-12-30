@@ -9,6 +9,11 @@ export const gamesData: GameType[] = [
     url: "/games/snake/index.html",
   },
   {
+    title: "Memory Match",
+    Icon: "/games/memory/icon.svg",
+    url: "/games/memory/index.html",
+  },
+  {
     title: "Tic-Tac-Toe",
     Icon: "/icons/project-logos/tic-tac-toe.png",
     url: "https://5rashmi.github.io/tic-tac-toe/src/",
