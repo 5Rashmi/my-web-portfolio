@@ -6,6 +6,7 @@ import MusicWindow from "../ui/Window/MusicWindow";
 import LikeWindow from "../ui/Window/LikeWindow";
 import CalculatorWindow from "../ui/Window/CalculatorWindow";
 import BlogWindow from "../ui/Window/BlogWindow";
+import GamesWindow from "../ui/Window/GamesWindow";
 
 export const icons = {
     "Rashmi's PC" : 'Hardware/MyComputer1',
@@ -15,6 +16,7 @@ export const icons = {
     Music : 'Hardware/HeadPhones',
     "Like This": 'Symbols/Favourite2',
     Blog : 'System/Blog',
+    Games : 'System/Game_Controllers',
 }
 
 // 👇 mapping label to component
@@ -25,5 +27,6 @@ export const windowComponents: Record<string, React.FC<WindowProps>> = {
   Calculator: CalculatorWindow,
   Music: MusicWindow,
   "Like This": LikeWindow,
-  Blog: BlogWindow
+  Blog: BlogWindow,
+  Games: GamesWindow,
 };
