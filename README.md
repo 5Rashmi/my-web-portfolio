@@ -1,87 +1,105 @@
 ![Rashmi's Portfolio](https://img.shields.io/badge/Rashmi's%20Portfolio%20-purple?style=for-the-badge)
 
-A personal portfolio inspired by Desktop interface — featuring draggable windows, custom animations, live search powered by SerpAPI, and a MongoDB-based contact system. Built using modern frontend/backend stacks.
+An interactive portfolio that works like a computer. On a desktop, you open and drag windows to explore my work. On a phone, it becomes an Android-style home screen with widgets and an app drawer.
 
 ## 🔗 Live Demo
 
 🌐 [Visit Portfolio](https://my-web-portfolio-one-peach.vercel.app/)
 
+![Desktop with app icons, widgets and a taskbar](docs/screenshots/desktop.jpg)
+
+<p align="center">
+  <img src="docs/screenshots/phone-home.jpg" width="30%" alt="Phone home screen with widgets" />
+  <img src="docs/screenshots/phone-apps.jpg" width="30%" alt="Phone app drawer" />
+  <img src="docs/screenshots/phone-game.jpg" width="30%" alt="Memory Match game on a phone" />
+</p>
+
 ---
 
 ## ✨ Features
 
-- 🪟 **Windows-style UI** with draggable/resizable windows
-- 🗂️ **Multi-window management** for About, Projects, Skills, Contact, and more
-- 🔍 **Google-powered search** via [SerpAPI](https://serpapi.com/)
-- 🎧 **Music search** via [DeezerAPI](https://deezerdevs-deezer.p.rapidapi.com/)
-- 📩 **Contact form** that stores messages in MongoDB (Atlas)
-- 🔄 Realtime toasts for success and errors using `react-hot-toast`
-- 💾 Resume download with modern button design
-- ⚡ Hosted on **Vercel** (frontend) and **Render** (backend)
+- 🪟 **Desktop:** windows you can drag, minimize and maximize, plus a taskbar and a choice of wallpapers
+- 📱 **Phone and tablet:** home screen widgets, a swipe-up app drawer with search, full-screen apps, and support for the phone's Back button
+- 💼 **About my work:** projects, experience, skills, education, blog and resume download
+- 🎮 **Games:** Snake, Memory Match (with my tech stack on the cards), 2048 and Tic-Tac-Toe
+- 🔍 **Web search** through [SerpAPI](https://serpapi.com/)
+- 🎧 **Music search** through the Deezer API on RapidAPI
+- 🌦️ **Live weather** from [OpenWeather](https://openweathermap.org/), for Mumbai or the visitor's own location
+- 🧮 **Calculator and calendar**
+- 📩 **Likes, comments and messages** saved in MongoDB, with email notifications for comments and messages through [Resend](https://resend.com/)
+- 🛡️ **Protected forms:** the server checks all input and limits how often each visitor can send
 
 ---
 
 ## 🧑‍💻 Built With
 
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS  
-- **Backend**: Node.js, Express, Mongoose  
-- **Database**: MongoDB Atlas  
-- **Search API**: [SerpAPI](https://serpapi.com/)  
-- **Deployment**: Vercel (frontend), Render (backend)
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Backend:** Node.js, Express, Mongoose
+- **Database:** MongoDB Atlas
+- **Games:** plain HTML, CSS and JavaScript
+- **Hosting:** Vercel (frontend) and Render (backend)
 
 ---
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🚀 Run It Locally
 
-Currently, two official plugins are available:
+You need Node.js 20 or newer.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+git clone https://github.com/5Rashmi/my-web-portfolio.git
+cd my-web-portfolio
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file in the project folder:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Frontend
+VITE_BASE_URL=http://localhost:8080
+VITE_WEATHER_API_KEY=your-openweather-key
+VITE_X_RAPID_API_KEY=your-rapidapi-key
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+# Backend
+MONGO_URI=your-mongodb-connection-string
+SERP_API_KEY=your-serpapi-key
+RESEND_API_KEY=your-resend-key
+NOTIFY_EMAIL=where-notifications-go
 ```
+
+Never commit this file. Variables that start with `VITE_` end up in the website's code, where visitors can see them, so don't use that prefix for private keys.
+
+Start the backend, which runs on port 8080:
+
+```bash
+npm run build:server
+npm start
+```
+
+In a second terminal, start the frontend and open http://localhost:5173:
+
+```bash
+npm run dev
+```
+
+---
+
+## 📁 Project Structure
+
+```
+public/games/           Snake, Memory Match and 2048
+server/                 Express API and MongoDB models
+src/components/mobile/  Phone and tablet home screen
+src/components/widgets/ Desktop widgets
+src/datas/              Projects, experience, skills, games and other content
+src/ui/Window/          App windows
+```
+
+To add a game, put it in `public/games/<name>/`, or link to one that's already online, then add it to `src/datas/games.data.ts`.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE)
+
 ### ![Thanks for visiting my Repository! Contributions and feedback are welcome.](https://img.shields.io/badge/Thanks%20for%20visiting%20my%20Repository!%20Contributions%20and%20feedback%20are%20welcome.-red?style=for-the-badge)
