@@ -8,17 +8,18 @@ const WallpaperSection: React.FC<WallpaperSectionProps> = ({ setBg }) => {
   return (
     <div>
       {/* Wallpaper Selection UI */}
-      <div className="relative mx-auto grid grid-cols-5 grid-flow-row auto-rows-max gap-y-4 gap-x-5 bg-black/50 p-3 rounded-lg z-50 max-w-fit">
+      <div className="relative mx-auto grid grid-cols-5 compact:grid-cols-3 grid-flow-row auto-rows-max gap-4 bg-black/50 p-3 rounded-lg z-50">
         {bgImg.map((b, index) => (
           <div
             key={index}
             onClick={() => setBg?.(b)}
             style={{
-              backgroundImage: `url(${b})`,
+              // Small previews from /wallpaper/thumbs, so Settings opens fast.
+              backgroundImage: `url(${b.replace("/wallpaper/", "/wallpaper/thumbs/")})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
-            className="w-20 h-12 cursor-pointer border border-gray-500 rounded-md hover:opacity-80"
+            className="w-full h-12 compact:h-16 cursor-pointer border border-gray-500 rounded-md hover:opacity-80"
           ></div>
         ))}
       </div>
