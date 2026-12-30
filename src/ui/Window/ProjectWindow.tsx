@@ -10,7 +10,7 @@ interface ProjectProps extends WindowProps {
 const ProjectWindow: React.FC<ProjectProps> = ({ project, onClose }) => {
   return (
     <WindowWrapper title="Projects" onClose={onClose}>
-      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl max-h-[35rem] overflow-y-auto scrollbar-custom shadow-2xl border border-white/10 text-white space-y-6 transition duration-300">
+      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl max-h-[35rem] compact:max-h-none overflow-y-auto scrollbar-custom shadow-2xl border border-white/10 text-white space-y-6 transition duration-300">
         {/* Header with Icon and Info */}
         <div className="flex items-center gap-5">
           <img

@@ -16,7 +16,7 @@ const MusicWindow: React.FC<WindowProps> = ({ onClose }) => {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      <div className="h-[30rem] overflow-y-auto scrollbar-custom">
+      <div className="h-[30rem] compact:h-auto mt-3 overflow-y-auto scrollbar-custom">
         <div className="space-y-4">
           {tracks.map((t) => (
             <MusicCard

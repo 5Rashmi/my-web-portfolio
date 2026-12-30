@@ -37,7 +37,7 @@ const CalendarCard = () => {
   });
 
   return (
-    <div className="max-w-2xl mx-auto p-4 text-white">
+    <div className="max-w-2xl mx-auto p-4 compact:p-0 text-white">
       <div className="flex justify-between items-center mb-4">
         <button onClick={handlePrev} className="px-2 py-1 bg-gray-700 rounded">
           ◀
@@ -54,7 +54,7 @@ const CalendarCard = () => {
       </div>
 
       {showYearPicker && (
-        <div className="absolute max-h-[10rem] overflow-y-auto scrollbar-custom top-16 left-1/2 -translate-x-1/2 bg-gray-800 border border-gray-600 p-4 rounded shadow grid grid-cols-4 gap-2 z-30">
+        <div className="absolute max-h-[10rem] overflow-y-auto scrollbar-custom top-16 left-1/2 w-72 -translate-x-1/2 bg-gray-800 border border-gray-600 p-4 rounded shadow grid grid-cols-4 gap-2 z-30">
           {Array.from({ length: 200 }, (_, i) => {
             const y = today.getFullYear() - 100 + i;
             return (

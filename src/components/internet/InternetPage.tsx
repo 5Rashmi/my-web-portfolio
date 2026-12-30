@@ -20,7 +20,7 @@ const InternetPage = () => {
   };
 
   return (
-    <div className="w-full mx-auto px-8 py-2 overflow-y-auto">
+    <div className="w-full mx-auto px-8 compact:px-0 py-2 overflow-y-auto">
       <SearchBar onSearch={handleSearch} />
       {loading && (
         <div className="text-center mt-4 text-lg font-medium text-gray-600 animate-pulse">

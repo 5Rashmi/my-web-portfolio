@@ -1,25 +1,42 @@
 @import "tailwindcss";
 
+/* Phones, tablets and small windows. Keep in step with useIsCompact. */
+@custom-variant compact {
+  @media (width < 80rem), (pointer: coarse) {
+    @slot;
+  }
+}
+
+/* Small phones, where the home screen needs to be tighter. */
+@custom-variant short (@media (height < 44rem));
+
+@theme {
+  --animate-app-open: app-open 0.2s ease-out;
+  --animate-drawer-open: drawer-open 0.25s ease-out;
+
+  @keyframes app-open {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+
+  @keyframes drawer-open {
+    from {
+      opacity: 0;
+      transform: translateY(40%);
+    }
+  }
+}
+
 @layer base {
+  /* Stops swiping down from reloading the page on phones. */
+  html {
+    overscroll-behavior: none;
+  }
+
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
-  }
-}
-
-:root {
-}
-
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
   }
 }

@@ -6,7 +6,7 @@ import { blogsData } from "../../datas/blogs.data";
 const BlogWindow: React.FC<WindowProps> = ({ onClose }) => {
   return (
     <WindowWrapper title="Blog" onClose={onClose}>
-      <div className="max-h-[35rem] overflow-y-auto scrollbar-custom">
+      <div className="max-h-[35rem] compact:max-h-none overflow-y-auto scrollbar-custom">
         {blogsData.map((blog, index) => (
           <div key={index} className="p-4">
             <div className="flex flex-col items-center p-6">

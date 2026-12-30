@@ -20,9 +20,9 @@ const MusicCard: React.FC<MusicCardProps> = ({
   };
 
   return (
-    <div className="flex items-center p-4 bg-black/50 rounded-lg text-white shadow max-w-md z-20">
+    <div className="flex items-center p-4 bg-black/50 rounded-lg text-white shadow z-20">
       <img src={albumArt} alt={title} className="w-16 h-16 rounded-md" />
-      <div className="ml-4 flex-1">
+      <div className="ml-4 flex-1 min-w-0">
         <h3 className="text-sm font-semibold">{title}</h3>
         <p className="text-xs text-gray-300">{artist}</p>
         <audio

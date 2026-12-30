@@ -2,7 +2,7 @@ const SearchResults = ({ results }: { results: any[] }) => {
   if (!results.length) return <p>No results found</p>;
 
   return (
-    <div className="mt-4 space-y-4 max-h-[460px] overflow-y-auto scrollbar-custom pr-2">
+    <div className="mt-4 space-y-4 max-h-[460px] compact:max-h-none break-words overflow-y-auto scrollbar-custom pr-2">
       {results.map((item, idx) => (
         <div
           key={idx}

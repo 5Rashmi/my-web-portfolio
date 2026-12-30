@@ -45,8 +45,8 @@ const CalculatorCard = () => {
     "+",
   ];
   return (
-    <div className="max-w-2xl mx-auto p-4 text-white">
-      <div className="mt-10 bg-gray-800 p-4 rounded-xl shadow-xl text-right">
+    <div className="max-w-2xl mx-auto p-4 compact:p-0 text-white">
+      <div className="mt-10 compact:mt-0 break-all bg-gray-800 p-4 rounded-xl shadow-xl text-right">
         <div className="text-xl font-mono">Ans = {ans || 0}</div>
         <div className="text-2xl font-mono tracking-widest text-lime-300">
           {display || 0}

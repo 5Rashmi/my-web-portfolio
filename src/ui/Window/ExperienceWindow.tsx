@@ -14,7 +14,7 @@ const ExperienceWindow: React.FC<ExperienceProps> = ({
 }) => {
   return (
     <WindowWrapper title="Experience" onClose={onClose}>
-      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl max-h-[35rem] overflow-y-auto scrollbar-custom shadow-2xl border border-white/10 text-white space-y-6 transition duration-300">
+      <div className="bg-white/5 backdrop-blur-xl p-6 rounded-2xl max-h-[35rem] compact:max-h-none overflow-y-auto scrollbar-custom shadow-2xl border border-white/10 text-white space-y-6 transition duration-300">
         {/* Header */}
         <div className="flex items-center gap-5">
           <div className="w-20 h-20 rounded-full bg-white/10 p-2 shadow-inner ring-1 ring-white/10">

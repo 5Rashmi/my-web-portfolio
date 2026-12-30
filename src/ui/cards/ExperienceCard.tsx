@@ -11,7 +11,7 @@ const ExperienceCard: React.FC<Props> = ({ data, onClick }) => {
     <div className="flex relative h-full">
       <div
         onClick={onClick}
-        className="ml-2 mb-2 p-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-sm hover:shadow-md transition cursor-pointer w-full flex flex-col"
+        className="ml-2 mb-2 compact:m-0 p-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-sm hover:shadow-md transition cursor-pointer w-full flex flex-col"
       >
         {/* Job Role */}
         <div className="flex items-center gap-2">
@@ -21,7 +21,7 @@ const ExperienceCard: React.FC<Props> = ({ data, onClick }) => {
             className="w-5 h-5 object-contain"
           />
 
-          <h3 className="text-[12px] font-semibold">
+          <h3 className="text-[12px] font-semibold text-zinc-900 dark:text-white">
             {data.jobRole}
           </h3>
 
