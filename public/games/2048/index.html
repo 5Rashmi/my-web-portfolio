@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2048 | Rashmi</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <p>Score <strong id="score">0</strong></p>
+      <p>Best <strong id="best">0</strong></p>
+      <button id="restart" type="button" aria-label="New game" title="New game">↻</button>
+    </header>
+
+    <main id="stage">
+      <div id="board" role="img"></div>
+    </main>
+
+    <p id="hint"></p>
+
+    <div id="overlay" hidden>
+      <h1 id="title"></h1>
+      <p id="message"></p>
+      <button id="action" type="button"></button>
+    </div>
+
+    <p id="status" role="status"></p>
+    <script src="game.js"></script>
+  </body>
+</html>

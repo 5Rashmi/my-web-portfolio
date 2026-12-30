@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+  background: #22111f;
+  color: #fdf2f8;
+  font-family: system-ui, sans-serif;
+  /* Swipes move the tiles instead of scrolling the page. */
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #fbcfe8;
+}
+
+header strong {
+  color: #fff;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #4a1d3f;
+  color: #fdf2f8;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+#restart {
+  margin-left: auto;
+}
+
+#stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* game.js sets --cell and --gap to fit the screen. */
+#board {
+  --step: calc(var(--cell) + var(--gap));
+  position: relative;
+  width: calc(var(--step) * 4 + var(--gap));
+  height: calc(var(--step) * 4 + var(--gap));
+  border-radius: 14px;
+  background: #3a1a33;
+}
+
+.cell,
+.tile {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 10%;
+  transform: translate(
+    calc(var(--col) * var(--step)),
+    calc(var(--row) * var(--step))
+  );
+}
+
+.cell {
+  background: #4b2542;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: calc(var(--cell) * 0.42);
+  transition: transform 0.11s ease-in-out;
+}
+
+.tile[data-length="3"] {
+  font-size: calc(var(--cell) * 0.36);
+}
+
+.tile[data-length="4"] {
+  font-size: calc(var(--cell) * 0.29);
+}
+
+.tile[data-length="5"],
+.tile[data-length="6"] {
+  font-size: calc(var(--cell) * 0.23);
+}
+
+.new {
+  animation: appear 0.15s;
+}
+
+.merged {
+  z-index: 1;
+  animation: pop 0.18s;
+}
+
+@keyframes appear {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes pop {
+  50% {
+    scale: 1.14;
+  }
+}
+
+#hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #f9a8d4;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  background: rgb(34 17 31 / 0.85);
+  text-align: center;
+}
+
+#overlay[hidden] {
+  display: none;
+}
+
+#action {
+  padding: 11px 22px;
+  background: #db2777;
+  color: #fff;
+  font-weight: 600;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A phone held sideways: put the score beside the board. */
+@media (max-height: 320px) and (orientation: landscape) {
+  body {
+    flex-direction: row;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 90px;
+  }
+
+  #restart {
+    margin-left: 0;
+  }
+
+  #hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+    animation: none;
+  }
+}
